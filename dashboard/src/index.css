@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Slate / cool-blue theme: white cards on a cool light page, a slate-navy top bar, one cool blue accent.
+   The app's classes use the Tailwind slate / sky / green / amber / red scales; they are remapped here so the whole
+   UI changes in one place. In the content area slate-900 = card (white) and slate-100 = main text (slate ink). */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-slate-50: #0b1220;  --color-slate-100: #0f172a; --color-slate-200: #1e293b; --color-slate-300: #334155;
+  --color-slate-400: #475569; --color-slate-500: #64748b; --color-slate-600: #94a3b8; --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0; --color-slate-900: #ffffff; --color-slate-950: #f1f5f9;
+  --color-gray-400: #94a3b8;  --color-gray-500: #94a3b8;
+
+  --color-sky-100: #1e3a8a; --color-sky-200: #1e40af; --color-sky-300: #1d4ed8; --color-sky-400: #3b82f6;
+  --color-sky-500: #2563eb; --color-sky-600: #1d4ed8; --color-sky-700: #93c5fd; --color-sky-800: #bfdbfe;
+  --color-sky-900: #dbeafe; --color-sky-950: #eff6ff;
+
+  --color-green-300: #166534; --color-green-400: #15803d; --color-green-500: #16a34a; --color-green-600: #15803d;
+  --color-amber-300: #92400e; --color-amber-400: #b45309; --color-amber-500: #d97706; --color-amber-600: #b45309;
+  --color-red-100: #7f1d1d;   --color-red-200: #991b1b;   --color-red-300: #b91c1c;   --color-red-400: #dc2626;
+  --color-red-500: #dc2626;   --color-red-600: #b91c1c;
+}
+
+/* Slate-navy top bar (header + navigation): the same classes, with the scale flipped to light-on-dark. */
+.topbar {
+  --color-slate-100: #f8fafc; --color-slate-200: #e2e8f0; --color-slate-300: #cbd5e1; --color-slate-400: #a5b4c8;
+  --color-slate-500: #8494ab; --color-slate-600: #64748b; --color-slate-700: #3b4a61; --color-slate-800: #2a3850;
+  --color-slate-900: #1e293b; --color-slate-950: #172033;
+  --color-sky-100: #dbeafe; --color-sky-200: #bfdbfe; --color-sky-300: #93c5fd; --color-sky-400: #60a5fa; --color-sky-500: #60a5fa;
+  --color-amber-300: #fcd34d; --color-green-300: #86efac; --color-red-300: #fca5a5;
+  color: #f8fafc;
+}
+
+/* Dark control-room theme */
+:root { color-scheme: light; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: #eef2f7;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 ring-1 ring-slate-700 transition-colors hover:bg-slate-800 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-sky-600 text-white ring-sky-600 hover:bg-sky-500;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Thin dark scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #b6c2d1 transparent; }
+
+/* Leaflet: standard light tiles, popups in the app's style */
+.leaflet-container { background: #e8edf3; font: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08); }
+.leaflet-tooltip { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); font-size: 11px; }
+.leaflet-tooltip-top::before { border-top-color: #cbd5e1; }
+
+/* Respect reduced motion: stop CSS animations (framer-motion uses MotionConfig, 3D checks the media query) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: only the work orders, on white */
+@media print {
+  @page { margin: 12mm; }
+  body, #root, main { background: #fff !important; color: #000 !important; }
+  .work-order {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    break-inside: avoid;
+  }
+  .work-order * { color: #000 !important; }
+  canvas, .leaflet-container { display: none !important; }
+}

@@ -1,0 +1,143 @@
+{
+  "_note": "DEMO ESTIMATES - verify with real railway rates",
+  "_review": "REVIEW: starter content written for the demo. Tools, steps, crew, times, costs and speed limits must be checked by a permanent-way engineer against your railway's manuals and rates before any real use.",
+  "rail_crack": {
+    "tools": ["USFD tester (ultrasonic flaw detector)", "Rail cutter", "Rail drilling machine", "Joggled fish plates + clamps", "Thermite welding kit", "Rail tensor", "Weld trimmer", "Profile grinder"],
+    "techniques": ["Ultrasonic flaw detection (USFD) to confirm the crack", "Emergency joggled fish plates with clamps", "Cut out the cracked length and insert a closure rail", "Alumino-thermic (thermite) welding", "Post-weld USFD test"],
+    "steps": [
+      "Impose the speed restriction and protect the site (flagmen / block)",
+      "Confirm the crack with USFD over 2 m either side",
+      "Fit joggled fish plates and clamps as the emergency repair",
+      "Cut out the cracked length with the rail cutter",
+      "Insert the new closure rail and set the weld gaps (use the rail tensor if needed)",
+      "Thermite weld: pre-heat, pour, then trim with the weld trimmer",
+      "Profile-grind the weld to the rail head",
+      "USFD-test the new welds, then lift the restriction"
+    ],
+    "crew_size": 6,
+    "time_hours": {"min": 3, "max": 6},
+    "cost_inr": {"min": 25000, "max": 60000},
+    "speed_restriction_kmph": 20,
+    "safety": ["Block / flagman protection before work starts", "Heat-resistant gloves, face shield and boots for thermite welding", "Fire extinguisher at the weld site", "No traffic while the rail is cut", "Do not weld in rain"],
+    "reference": "rag/kb/rail_crack.md; railway USFD and welding manuals (verify locally)"
+  },
+  "rail_wear": {
+    "tools": ["Rail profile gauge", "Wear gauge", "Rail grinding machine", "Curve lubricator"],
+    "techniques": ["Measure the rail profile against the wear limit", "Rail grinding / profile restoration", "Replace the rail if it is past the wear limit", "Lubricate the gauge face on curves"],
+    "steps": [
+      "Measure head wear with the profile and wear gauges",
+      "Compare with the wear limit; plan renewal if it is exceeded",
+      "Grind the rail to restore the profile and remove corrugation",
+      "Fit or refill curve lubricators",
+      "Re-measure the profile after grinding"
+    ],
+    "crew_size": 4,
+    "time_hours": {"min": 2, "max": 5},
+    "cost_inr": {"min": 15000, "max": 40000},
+    "speed_restriction_kmph": 50,
+    "safety": ["Block / flagman protection", "Eye and ear protection during grinding", "Fire watch for grinding sparks"],
+    "reference": "rag/kb/rail_wear.md (verify locally)"
+  },
+  "misalignment": {
+    "tools": ["Track gauge cum level", "String line", "Tamping machine or hand packing tools", "Crowbars"],
+    "techniques": ["Measure gauge, alignment (versines) and cross-level", "Tamping or hand packing", "Slewing the track back to line"],
+    "steps": [
+      "Measure gauge and cross-level with the gauge cum level",
+      "Measure alignment with a string line (versines on curves)",
+      "Slew the track back to line with crowbars",
+      "Pack or tamp the sleepers and restore the ballast shoulder",
+      "Re-measure and record"
+    ],
+    "crew_size": 6,
+    "time_hours": {"min": 2, "max": 4},
+    "cost_inr": {"min": 10000, "max": 30000},
+    "speed_restriction_kmph": 30,
+    "safety": ["Block / flagman protection", "Safety boots and gloves", "Keep clear of the tamping machine"],
+    "reference": "rag/kb/misalignment.md (verify locally)"
+  },
+  "thermal_expansion": {
+    "tools": ["Rail thermometer", "Rail tensor", "Ballast regulator"],
+    "techniques": ["Speed restriction in the hot hours", "De-stress the rail back to its neutral temperature", "Add and consolidate ballast shoulders"],
+    "steps": [
+      "Measure the rail temperature with the rail thermometer",
+      "Apply the hot-weather speed restriction",
+      "Top up and consolidate the ballast shoulder (ballast regulator)",
+      "Plan de-stressing: cut, adjust with the rail tensor to the neutral temperature, re-weld",
+      "Patrol in the hottest hours until de-stressed"
+    ],
+    "crew_size": 6,
+    "time_hours": {"min": 4, "max": 8},
+    "cost_inr": {"min": 20000, "max": 50000},
+    "speed_restriction_kmph": 30,
+    "safety": ["Work in the cooler hours where possible", "Hydration and heat breaks for the crew", "Block / flagman protection during de-stressing"],
+    "reference": "rag/kb/thermal_expansion.md (verify locally)"
+  },
+  "buckling_risk": {
+    "tools": ["Rail thermometer", "Rail tensor", "Ballast regulator"],
+    "techniques": ["Speed restriction in the hot hours", "De-stress the rail back to its neutral temperature", "Add and consolidate ballast shoulders"],
+    "steps": [
+      "Measure the rail temperature; look for lateral kinks",
+      "Apply the heat speed restriction now (stop traffic if a kink is seen)",
+      "Restore and consolidate the ballast shoulder",
+      "De-stress the rail to the neutral temperature with the rail tensor and re-weld",
+      "Patrol the section in the hottest hours"
+    ],
+    "crew_size": 6,
+    "time_hours": {"min": 4, "max": 10},
+    "cost_inr": {"min": 30000, "max": 80000},
+    "speed_restriction_kmph": 20,
+    "safety": ["Stop traffic if a kink is visible", "Hydration and heat breaks for the crew", "Block / flagman protection"],
+    "reference": "rag/kb/buckling_risk.md (verify locally)"
+  },
+  "thermal_contraction": {
+    "tools": ["Rail thermometer", "Gap gauge", "USFD tester"],
+    "techniques": ["USFD check of welds and joints for pull-apart or fracture", "Check joint gaps", "Tighten fish plate bolts; repair fractured welds"],
+    "steps": [
+      "Measure the rail temperature in the coldest hours",
+      "Check joint gaps with the gap gauge",
+      "USFD-test the welds and joints in the section",
+      "Tighten or replace fish plate bolts; repair any fractured weld"
+    ],
+    "crew_size": 4,
+    "time_hours": {"min": 2, "max": 4},
+    "cost_inr": {"min": 8000, "max": 25000},
+    "speed_restriction_kmph": 30,
+    "safety": ["Block / flagman protection", "Gloves and warm clothing for night work", "Lighting for night inspection"],
+    "reference": "rag/kb/thermal_contraction.md (verify locally)"
+  },
+  "load_change": {
+    "tools": ["Torque wrench", "Fastening tools", "Track recording"],
+    "techniques": ["Inspect sleepers and fastenings", "Find where the overload comes from (wagon load, wheel flats)", "Fix the track geometry"],
+    "steps": [
+      "Check the recorded load against the expected axle load",
+      "Inspect sleepers, pads and fastenings; re-torque loose ones",
+      "Pack hanging sleepers",
+      "Check rolling stock for overload or wheel flats",
+      "Record the geometry again"
+    ],
+    "crew_size": 4,
+    "time_hours": {"min": 2, "max": 4},
+    "cost_inr": {"min": 8000, "max": 25000},
+    "speed_restriction_kmph": 50,
+    "safety": ["Block / flagman protection", "Safety boots and gloves"],
+    "reference": "rag/kb/load_change.md (verify locally)"
+  },
+  "track_distortion": {
+    "tools": ["Torque wrench", "Fastening tools", "Track recording", "Tamping machine"],
+    "techniques": ["Inspect sleepers and fastenings", "Find where the overload comes from", "Fix the geometry: lift, pack and tamp; repair the formation"],
+    "steps": [
+      "Restrict or stop traffic",
+      "Record top, twist, cross-level and alignment",
+      "Replace broken sleepers and fastenings",
+      "Lift, pack and tamp the track",
+      "Repair formation / drainage if it is sinking",
+      "Record the geometry again before lifting the restriction"
+    ],
+    "crew_size": 8,
+    "time_hours": {"min": 4, "max": 10},
+    "cost_inr": {"min": 40000, "max": 120000},
+    "speed_restriction_kmph": 20,
+    "safety": ["Block / flagman protection", "Keep clear of the tamping machine", "Safety boots, gloves and hi-vis"],
+    "reference": "rag/kb/track_distortion.md (verify locally)"
+  }
+}

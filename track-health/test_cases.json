@@ -1,0 +1,31 @@
+{
+  "baseline": {"global": {"a": 0.20, "b": 0.0, "std": 0.02, "n": 100},
+               "sections": {"S05": {"method": "plain", "mean": 0.20, "std": 0.02, "n": 100}}},
+  "defaults": {"sensor_id": "N01", "timestamp": 1733240000, "track_section": "S05", "vib_rms_g": 0.20,
+               "vib_peak_g": 0.60, "kurtosis": 3.0, "lateral_x": 0.0, "temp_c": 27.0, "load_t": 0.0,
+               "pos_m": 0.60, "speed_cms": 38.0, "simulated": true},
+  "cases": [
+    {"name": "rail_crack",          "packet": {"vib_rms_g": 0.27, "vib_peak_g": 1.2, "kurtosis": 5.5},
+     "expect": {"status": "threat", "primary_fault": "rail_crack"}},
+    {"name": "rail_wear",           "packet": {"vib_rms_g": 0.25, "vib_peak_g": 0.75, "kurtosis": 3.2},
+     "expect": {"status": "suspicious", "primary_fault": "rail_wear"}},
+    {"name": "misalignment",        "packet": {"lateral_x": 0.15},
+     "expect": {"status": "normal", "primary_fault": "misalignment"},
+     "note": "status comes only from temperature, vibration and stress, so misalignment alone stays 'normal'"},
+    {"name": "thermal_expansion",   "packet": {"temp_c": 38.0},
+     "expect": {"status": "suspicious", "primary_fault": "thermal_expansion"}},
+    {"name": "thermal_contraction", "packet": {"temp_c": 8.0},
+     "expect": {"status": "suspicious", "primary_fault": "thermal_contraction", "faults_include": ["load_change"]}},
+    {"name": "buckling_risk",       "packet": {"temp_c": 55.0},
+     "expect": {"status": "threat", "primary_fault": "buckling_risk",
+                "faults_include": ["track_distortion", "thermal_expansion"]}},
+    {"name": "load_change",         "packet": {"load_t": 0.0094},
+     "expect": {"status": "suspicious", "primary_fault": "load_change"}},
+    {"name": "track_distortion",    "packet": {"load_t": 0.0135},
+     "expect": {"status": "threat", "primary_fault": "track_distortion"}},
+    {"name": "none",                "packet": {},
+     "expect": {"status": "normal", "primary_fault": "none"}},
+    {"name": "sensor_error",        "packet": {"temp_c": "hot"},
+     "expect": {"status": "sensor_error", "primary_fault": "none"}}
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+state/
+outputs/
+models/
+rag/index.faiss
+rag/chunks.json
+data/healthy/*.jsonl
+rag/embeddings.npy

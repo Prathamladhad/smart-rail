@@ -1,0 +1,2 @@
+{"sensor_id": "N01", "timestamp": 1733240000, "track_section": "S05", "vib_rms_g": 0.21, "vib_peak_g": 1.9,
+ "kurtosis": 5.8, "lateral_x": 0.04, "temp_c": 27.6, "load_t": 0.0094, "pos_m": 0.60, "speed_cms": 38.0, "simulated": false}
